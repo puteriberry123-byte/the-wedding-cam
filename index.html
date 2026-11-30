@@ -25,6 +25,23 @@ video{
   filter:contrast(1.25) saturate(.85) sepia(.12) brightness(1.05);
 }.stamp{position:absolute;bottom:15px;left:15px;
  font-size:13px;text-shadow:1px 2px 3px black}
+ #flashOverlay{
+ position:absolute;
+ inset:0;
+ background:white;
+ opacity:0;
+ pointer-events:none;
+ z-index:10;
+}
+
+#flashOverlay.active{
+ animation:cameraFlash 0.35s ease-out;
+}
+
+@keyframes cameraFlash{
+ 0%{opacity:1}
+ 100%{opacity:0}
+}
 h1{font-size:24px;letter-spacing:3px;margin-top:25px}
 p{color:#bcae9c;font-size:12px;letter-spacing:2px}
 button{
@@ -43,7 +60,8 @@ button{
 <header>THE WEDDING CAM</header>
 <div class="camera">
  <video id="camera" autoplay playsinline muted></video>
- <div class="stamp">27.03.27</div>
+<div class="stamp">27.03.27</div>
+<div id="flashOverlay"></div>
 </div>
 <h1>YOUR TURN TO SNAP!</h1>
 <p>OUR DAY. YOUR MEMORIES.</p>
@@ -78,7 +96,10 @@ function flip(){
 }
 function snap(){
  if(!video.videoWidth)return;
-
+const flash = document.getElementById("flashOverlay");
+flash.classList.remove("active");
+void flash.offsetWidth;
+flash.classList.add("active");
  // 2000s camera flash effect
  document.body.style.background="white";
  setTimeout(()=>{
