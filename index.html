@@ -78,6 +78,12 @@ function flip(){
 }
 function snap(){
  if(!video.videoWidth)return;
+
+ // 2000s camera flash effect
+ document.body.style.background="white";
+ setTimeout(()=>{
+   document.body.style.background="#191714";
+ },150);
  let c=document.createElement("canvas");
  c.width=video.videoWidth;c.height=video.videoHeight;
  let x=c.getContext("2d");
