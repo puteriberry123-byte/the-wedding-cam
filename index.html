@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE WEDDING CAM</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#191714;color:#f5e8d7;
+ font-family:Arial,sans-serif;text-align:center
+}
+header{padding:25px 10px;font-size:16px;
+ letter-spacing:3px;font-weight:bold}
+.camera{
+ margin:10px auto;width:90%;max-width:420px;
+ aspect-ratio:3/4;background:#332e28;
+ border-radius:15px;overflow:hidden;position:relative
+}
+video{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;bottom:15px;left:15px;
+ font-size:13px;text-shadow:1px 2px 3px black}
+h1{font-size:24px;letter-spacing:3px;margin-top:25px}
+p{color:#bcae9c;font-size:12px;letter-spacing:2px}
+button{
+ border:0;border-radius:40px;padding:15px 22px;
+ background:#e4d1b9;color:#211d19;
+ font-weight:bold;cursor:pointer;margin:8px
+}
+.shutter{width:75px;height:75px;border:6px solid white;
+ border-radius:50%;padding:0}
+#gallery{padding:20px}
+#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#photos img{width:100%;aspect-ratio:1;object-fit:cover}
+</style>
+</head>
+<body>
+<header>THE WEDDING CAM</header>
+<div class="camera">
+ <video id="camera" autoplay playsinline muted></video>
+ <div class="stamp">27.03.27</div>
+</div>
+<h1>YOUR TURN TO SNAP!</h1>
+<p>OUR DAY. YOUR MEMORIES.</p>
+<div>
+ <button onclick="flip()">↻ FLIP</button>
+ <button class="shutter" onclick="snap()"></button>
+</div>
+<p id="status">CAMERA LOADING...</p>
+<section id="gallery">
+ <h3>YOUR SNAPSHOTS</h3>
+ <div id="photos"></div>
+</section>
+<script>
+let facing="environment";
+let video=document.getElementById("camera");
+
+async function start(){
+ try{
+  if(window.stream)window.stream.getTracks().forEach(t=>t.stop());
+  window.stream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:facing},audio:false
+  });
+  video.srcObject=window.stream;
+  document.getElementById("status").textContent="CAMERA READY ♥";
+ }catch(e){
+  document.getElementById("status").textContent="PLEASE ALLOW CAMERA ACCESS";
+ }
+}
+function flip(){
+ facing=facing==="user"?"environment":"user";
+ start();
+}
+function snap(){
+ if(!video.videoWidth)return;
+ let c=document.createElement("canvas");
+ c.width=video.videoWidth;c.height=video.videoHeight;
+ let x=c.getContext("2d");
+ x.filter="contrast(1.2) saturate(.8) sepia(.15)";
+ x.drawImage(video,0,0,c.width,c.height);
+ x.filter="none";
+ x.font="bold 28px Arial";
+ x.fillStyle="white";
+ x.fillText("27.03.27",20,c.height-25);
+ let img=document.createElement("img");
+ img.src=c.toDataURL("image/jpeg",.8);
+ document.getElementById("photos").prepend(img);
+ document.getElementById("status").textContent="SNAP! ♥";
+}
+start();
+</script>
+</body>
+</html>
