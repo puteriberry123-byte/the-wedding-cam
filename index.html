@@ -18,8 +18,12 @@ header{padding:25px 10px;font-size:16px;
  aspect-ratio:3/4;background:#332e28;
  border-radius:15px;overflow:hidden;position:relative
 }
-video{width:100%;height:100%;object-fit:cover}
-.stamp{position:absolute;bottom:15px;left:15px;
+video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:contrast(1.25) saturate(.85) sepia(.12) brightness(1.05);
+}.stamp{position:absolute;bottom:15px;left:15px;
  font-size:13px;text-shadow:1px 2px 3px black}
 h1{font-size:24px;letter-spacing:3px;margin-top:25px}
 p{color:#bcae9c;font-size:12px;letter-spacing:2px}
